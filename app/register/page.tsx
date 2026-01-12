@@ -75,7 +75,7 @@ export default function SignUpPage() {
       return;
     }
 
-    // Validar formato dos telefones
+
     for (const phone of validTelephones) {
       if (phone.area_code.length !== 2) {
         setError('Area code must be exactly 2 digits');
@@ -115,14 +115,12 @@ export default function SignUpPage() {
         }
       });
 
-      // Verifica se tem erro na resposta
       if (response.createUser.error) {
         throw new Error(response.createUser.error.message);
       }
 
       console.log('Usuário criado:', response.createUser.data);
 
-      // Redirecionar para login após cadastro bem-sucedido
       router.push('/');
     } catch (err: any) {
       setError(err.message || 'Failed to create account');

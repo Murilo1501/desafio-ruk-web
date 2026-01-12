@@ -1,4 +1,4 @@
-// app/dashboard/page.tsx
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -27,7 +27,6 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Buscar todos os usuários
   useEffect(() => {
     const token = localStorage.getItem('accessToken');
     const fetchUsers = async () => {
@@ -58,7 +57,7 @@ export default function DashboardPage() {
     fetchUsers();
   }, []);
 
-  // Buscar dados do usuário logado usando query "me"
+
   useEffect(() => {
     const fetchCurrentUser = async () => {
       const token = localStorage.getItem('accessToken');
@@ -80,7 +79,7 @@ export default function DashboardPage() {
         setCurrentUser(response.me);
       } catch (err: any) {
         console.error('Failed to load current user:', err);
-        // Se falhar, pode ser token inválido, redireciona para login
+
         localStorage.removeItem('accessToken');
         localStorage.removeItem('userId');
         router.push('/');
@@ -132,13 +131,13 @@ export default function DashboardPage() {
       <header className="bg-white border-b border-gray-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            {/* Logo */}
+
             <div>
               <h1 className="text-3xl font-bold text-gray-900">RUK</h1>
               <p className="text-xs text-gray-500">Encoding paths</p>
             </div>
 
-            {/* User info e Logout */}
+
             <div className="flex items-center gap-4">
               {currentUser && (
                 <div className="text-right">
@@ -162,9 +161,9 @@ export default function DashboardPage() {
         </div>
       </header>
 
-      {/* Main Content */}
+
       <main className="max-w-7xl mx-auto px-6 py-8">
-        {/* Page Title e Actions */}
+
         <div className="mb-8">
           <div className="flex items-center justify-between mb-6">
             <div>
@@ -177,7 +176,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Search Bar */}
+
           <div className="relative">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
             <input
@@ -190,14 +189,13 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Error Message */}
+
         {error && (
           <div className="mb-4 p-4 bg-red-100 text-red-700 rounded-lg">
             {error}
           </div>
         )}
 
-        {/* Users Table */}
         <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
